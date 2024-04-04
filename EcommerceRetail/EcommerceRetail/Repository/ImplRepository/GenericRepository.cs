@@ -29,17 +29,13 @@ public class GenericRepository<T>:IRepository<T> where T:class
         _obj.AddAsync(Entity);
     }
 
-    public void UpdateEntity(long id,T Entity)
+    public void UpdateEntity(T Entity)
     {
-        T EntityModel =  _obj.FindAsync(id).Result;
-        EntityModel = Entity;
-        _obj.Update(EntityModel);
+        _obj.Update(Entity);
     }
 
-    public void DeleteEntity(long id,T Entity)
+    public void DeleteEntity(T Entity)
     {
-        T EntityModel =  _obj.FindAsync(id).Result;
-        EntityModel = Entity;
-        _obj.Remove(EntityModel);
+        _obj.Remove(Entity);
     }
 }
