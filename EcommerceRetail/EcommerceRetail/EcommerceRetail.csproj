@@ -23,9 +23,11 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="AutoMapper\" />
       <Folder Include="Controller\" />
-      <Folder Include="DTO\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Compile Remove="Service\ImplRepository\CustomerService.cs" />
     </ItemGroup>
 
 </Project>
