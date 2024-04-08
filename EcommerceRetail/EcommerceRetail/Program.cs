@@ -1,5 +1,12 @@
+using AutoMapper;
 using EcommerceRetail;
 using EcommerceRetail.AutoMapper;
+using EcommerceRetail.DTO;
+using EcommerceRetail.Model;
+using EcommerceRetail.Repository.ImplRepository;
+using EcommerceRetail.Repository.InterfaceRepository;
+using EcommerceRetail.Service.ImplRepository;
+using EcommerceRetail.Service.InterfaceRepository;
 using Microsoft.EntityFrameworkCore;
 
 // Builder Area
@@ -12,8 +19,12 @@ builder.Services.AddDbContext<AppContextDb>(options =>
     options.UseMySql(mySQLConnection, ServerVersion.AutoDetect(mySQLConnection));
 });
 
-
 // This area will do a Dependency Injection (DI)
+builder.Services.AddScoped<ICustomerService, CustomerServiceImp>();
+builder.Services.AddScoped<ICustomerRepository, CustomerRepositoryImp>();
+builder.Services.AddScoped<IRepository<Customer>, GenericRepository<Customer>>();
+builder.Services.AddScoped<CustomerDTO>();
+builder.Services.AddScoped<Customer>();
 builder.Services.AddScoped<AppContextDb>();
 
 builder.Services.AddAutoMapper(typeof(Mapping));
