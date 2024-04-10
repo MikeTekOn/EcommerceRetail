@@ -15,7 +15,7 @@ public class CustomerController:ControllerBase
     }
 
     /// <summary>
-    /// Get All customers
+    /// End point to get All customers
     /// </summary>
     /// <returns>List of customers</returns>
     [HttpGet]
@@ -26,7 +26,19 @@ public class CustomerController:ControllerBase
     }
     
     /// <summary>
-    /// Add new Customer
+    ///  End point to get Customer by Id
+    /// </summary>
+    /// <param name="Id"></param>
+    /// <returns></returns>
+    [HttpGet]
+    [Route("getCustomer/{Id}")]
+    public async Task<ActionResult<CustomerDTO>> GetCustomerById(long Id)
+    {
+        return await _customerService.GetCustomerById(Id);
+    }
+    
+    /// <summary>
+    /// End point to add new Customer
     /// </summary>
     /// <param name="customerDto">Entity to add</param>
     [HttpPost]
@@ -34,5 +46,28 @@ public class CustomerController:ControllerBase
     public  void AddNewCustomer(CustomerDTO customerDto)
     {
          _customerService.AddCustomer(customerDto);
+    }
+    
+    /// <summary>
+    ///  End point to update customer
+    /// </summary>
+    /// <param name="Id"></param>
+    /// <param name="customerDto"></param>
+    [HttpPut]
+    [Route("/updateCustomer/{Id}")]
+    public void UpdateCustomer(long  Id, CustomerDTO customerDto)
+    {
+        _customerService.UpdateCustomer(Id, customerDto);
+    }
+    
+    /// <summary>
+    /// End point to remove customer
+    /// </summary>
+    /// <param name="Id">Id of customer</param>
+    [HttpDelete]
+    [Route("/removerCustomer/{Id}")]
+    public void DeleteCustomer(long  Id)
+    {
+        _customerService.DeleteCustomer(Id);
     }
 }
