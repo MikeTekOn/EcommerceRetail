@@ -8,5 +8,5 @@ public interface ICustomerService
     public Task<CustomerDTO> GetCustomerById(long Id);
     public void AddCustomer(CustomerDTO Dto);
     public void UpdateCustomer(long Id, CustomerDTO Dto);
-    public void DeleteCustomer(long Id, CustomerDTO Dto);
+    public void DeleteCustomer(long Id);
 }

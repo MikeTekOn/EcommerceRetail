@@ -63,11 +63,8 @@ public class CustomerServiceImp:ICustomerService
     /// Remove Customer
     /// </summary>
     /// <param name="Id">Id of customer to remove</param>
-    /// <param name="Dto">Customer to remove</param>
-    public void DeleteCustomer(long Id, CustomerDTO Dto)
+    public void DeleteCustomer(long Id)
     {
-        Customer customer = _mapper.Map<Customer>(_customerRepository.GetById(Id));
-        customer = _mapper.Map<Customer>(Dto);
-        _customerRepository.DeleteEntity(customer);
+        _customerRepository.DeleteEntity(_mapper.Map<Customer>(_customerRepository.GetById(Id)));
     }
 }
