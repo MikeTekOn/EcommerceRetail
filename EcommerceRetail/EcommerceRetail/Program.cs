@@ -1,12 +1,11 @@
-using AutoMapper;
 using EcommerceRetail;
 using EcommerceRetail.AutoMapper;
 using EcommerceRetail.DTO;
 using EcommerceRetail.Model;
 using EcommerceRetail.Repository.ImplRepository;
 using EcommerceRetail.Repository.InterfaceRepository;
-using EcommerceRetail.Service.ImplRepository;
-using EcommerceRetail.Service.InterfaceRepository;
+using EcommerceRetail.Service.ImplService;
+using EcommerceRetail.Service.InterfaceService;
 using Microsoft.EntityFrameworkCore;
 
 // Builder Area
@@ -34,6 +33,7 @@ builder.Services.AddControllers();
 var app = builder.Build();
 
 app.UseHttpsRedirection();
+app.UseRouting();
 app.MapControllers();
 
 app.Run();

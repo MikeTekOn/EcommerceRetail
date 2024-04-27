@@ -14,8 +14,12 @@ public class Phone
         {
             PhoneNumber = phoneNumber;    
         }
+        else
+        {
+            throw new Exception("Phone number is invalid");
+        }
 
-        throw new Exception("Phone number is invalid");
+        
     }
     
     

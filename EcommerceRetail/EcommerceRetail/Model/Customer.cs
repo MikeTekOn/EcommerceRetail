@@ -5,6 +5,7 @@ namespace EcommerceRetail.Model;
 
 public class Customer
 {
+    
     [Key]
     public long Id { get; set; }
     [Required]

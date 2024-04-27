@@ -8,6 +8,19 @@ public class Mapping:Profile
 {
     public Mapping()
     {
-        CreateMap<Customer, CustomerDTO>().ReverseMap();
+        
+        CreateMap<Customer, CustomerDTO>()
+            .ForMember(des => des.PhoneCustomer,
+                opt =>
+                    opt.MapFrom(src => src.PhoneCustomer.PhoneNumber))
+            .ForMember(dest =>dest.Password,
+                opt=>
+                    opt.MapFrom(src => src.Password.PasswordUser))
+            .ForMember(dest =>dest.CustomerNIF, opt => 
+                opt.MapFrom(src =>src.CustomerNIF.CustomerNif))
+            .ForMember(dest =>dest.EmailCustomer, opt => 
+                opt.MapFrom(src =>src.EmailCustomer.email))
+            .ReverseMap();
+
     }
 }

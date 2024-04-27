@@ -13,7 +13,10 @@ public class Password
         {
             this.PasswordUser = passwordUser;
         }
-        throw new Exception("The password"+nameof(passwordUser)+" is invalid. Need least 8 characters");
+        else
+        {
+            throw new Exception("The password"+nameof(passwordUser)+" is invalid. Need least 8 characters");    
+        }
     }
     
     private bool checkPaswordLeng(string password)

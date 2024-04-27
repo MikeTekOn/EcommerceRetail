@@ -3,7 +3,7 @@ namespace EcommerceRetail.DTO;
 public class CustomerDTO
 {
    
-    public long Id { get; set; }
+    //public long Id { get; set; }
     public string NameCustomer { get; set; }
     public string CustomerNIF { get; set; }
     public string Address { get; set; }

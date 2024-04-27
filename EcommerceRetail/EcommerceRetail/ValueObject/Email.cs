@@ -15,8 +15,12 @@ public class Email
         {
             this.email = email;
         }
+        else
+        {
+            throw new Exception("Invalid Email");
+        }
 
-        throw new Exception("Invalid Email");
+        
     }
 
     private bool CheckEmail(string email)
