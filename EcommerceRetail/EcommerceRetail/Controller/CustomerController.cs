@@ -37,7 +37,7 @@ public class CustomerController:ControllerBase
     [Route("getCustomer/{Id}")]
     public async Task<ActionResult<CustomerDTO>> GetCustomerById(long Id)
     {
-        return await _customerService.GetCustomerById(Id);
+        return await _customerService.GetCustomerById(Id) ;
         Ok();
     }
     
