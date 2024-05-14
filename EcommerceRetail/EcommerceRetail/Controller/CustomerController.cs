@@ -1,4 +1,5 @@
 using EcommerceRetail.DTO;
+using EcommerceRetail.Model;
 using EcommerceRetail.Service.InterfaceService;
 using Microsoft.AspNetCore.Mvc;
 
@@ -31,14 +32,13 @@ public class CustomerController:ControllerBase
     /// <summary>
     ///  End point to get Customer by Id
     /// </summary>
-    /// <param name="Id">Id of customer to get it</param>
+    /// <param name="id">Id of customer to get it</param>
     /// <returns></returns>
     [HttpGet]
     [Route("getCustomer/{Id}")]
-    public async Task<ActionResult<CustomerDTO>> GetCustomerById(long Id)
+    public async Task<ActionResult<CustomerDTO>> GetCustomerById(long id)
     {
-        return await _customerService.GetCustomerById(Id) ;
-        Ok();
+        return await _customerService.GetCustomerById(id) ;
     }
     
     /// <summary>
@@ -56,25 +56,46 @@ public class CustomerController:ControllerBase
     /// <summary>
     ///  End point to update customer
     /// </summary>
-    /// <param name="Id">ID of record you want update</param>
+    /// <param name="id">ID of record you want update</param>
     /// <param name="customerDto">Set of value to update</param>
     [HttpPut]
-    [Route("/updateCustomer/{Id}")]
-    public void UpdateCustomer(long  Id,[FromBody] CustomerDTO customerDto)
+    [Route("/updateCustomer/{id}")]
+    public void UpdateCustomer(long  id,[FromBody] CustomerDTO customerDto)
     {
-        _customerService.UpdateCustomer(Id, customerDto);
+        _customerService.UpdateCustomer(id, customerDto);
         Ok();
     }
     
     /// <summary>
     /// End point to remove customer
     /// </summary>
-    /// <param name="Id">Id of customer</param>
+    /// <param name="id">id of customer</param>
     [HttpDelete]
-    [Route("/removerCustomer/{Id}")]
-    public void DeleteCustomer(long  Id)
+    [Route("/removerCustomer/{id}")]
+    public void DeleteCustomer(long  id)
     {
-        _customerService.DeleteCustomer(Id);
+        _customerService.DeleteCustomer(id);
         Ok();
+    }
+
+    /// <summary>
+    /// Endpoint to make login 
+    /// </summary>
+    /// <param name="dto">Credentials of user</param>
+    [HttpGet]
+    [Route("/login")]
+    public void Loging([FromBody] CustomerLoginDTO dto)
+    {
+        Customer customer = _customerService.LoginUser(dto);
+        if ( customer != null)
+        {
+            HttpContext.Session.SetString("Login", customer.UserName);
+            Ok();
+        }
+        else
+        {
+            NotFound();
+        }
+        
     }
 }

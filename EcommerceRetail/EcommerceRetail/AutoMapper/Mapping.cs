@@ -21,6 +21,10 @@ public class Mapping:Profile
             .ForMember(dest =>dest.EmailCustomer, opt => 
                 opt.MapFrom(src =>src.EmailCustomer.email))
             .ReverseMap();
-
+        
+        CreateMap<Customer, CustomerLoginDTO>()
+            .ForMember(dest => dest.Password,
+                org =>
+                    org.MapFrom(src => src.Password.PasswordUser)).ReverseMap();
     }
 }

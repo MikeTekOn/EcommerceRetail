@@ -1,4 +1,5 @@
 using EcommerceRetail.DTO;
+using EcommerceRetail.Model;
 
 namespace EcommerceRetail.Service.InterfaceService;
 
@@ -35,4 +36,12 @@ public interface ICustomerService
     /// </summary>
     /// <param name="Id">Id of customer to remove</param>
     public void DeleteCustomer(long Id);
+
+    /// <summary>
+    /// Method to login
+    /// </summary>
+    /// <param name="loging">Credencial for login</param>
+    /// <returns>Customer</returns>
+    public Customer LoginUser(CustomerLoginDTO loging);
+
 }

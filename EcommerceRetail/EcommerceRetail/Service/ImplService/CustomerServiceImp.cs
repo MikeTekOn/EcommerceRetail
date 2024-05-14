@@ -22,21 +22,21 @@ public class CustomerServiceImp:ICustomerService
         return _mapper.Map<List<CustomerDTO>>(await _customerRepository.GetAll());
     }
     
-    public async Task<CustomerDTO> GetCustomerById(long Id)
+    public async Task<CustomerDTO> GetCustomerById(long id)
     {
-        return _mapper.Map<CustomerDTO>(await _customerRepository.GetById(Id));
+        return _mapper.Map<CustomerDTO>(await _customerRepository.GetById(id));
     }
     
-    public void AddCustomer(CustomerDTO Dto)
+    public void AddCustomer(CustomerDTO dto)
     {
-        _customerRepository.AddEntity(_mapper.Map<Customer>(Dto));
+        _customerRepository.AddEntity(_mapper.Map<Customer>(dto));
     }
     
-    public void UpdateCustomer(long Id, CustomerDTO Dto)
+    public void UpdateCustomer(long id, CustomerDTO dto)
     {
-        Task<Customer> customer = _customerRepository.GetById(Id);
+        Task<Customer> customer = _customerRepository.GetById(id);
         Customer res = customer.Result;
-        Customer aux = _mapper.Map<Customer>(Dto);
+        Customer aux = _mapper.Map<Customer>(dto);
         
         res.NameCustomer = aux.NameCustomer;
         res.CustomerNIF.CustomerNif = aux.NameCustomer;
@@ -51,8 +51,14 @@ public class CustomerServiceImp:ICustomerService
        
     }
 
-    public void DeleteCustomer(long Id)
+    public void DeleteCustomer(long id)
     {
-        _customerRepository.DeleteEntity(_customerRepository.GetById(Id).Result);
+        _customerRepository.DeleteEntity(_customerRepository.GetById(id).Result);
+    }
+
+    public Customer LoginUser(CustomerLoginDTO login)
+    {
+        return _customerRepository.Login(_mapper.Map<Customer>(login));
+
     }
 }
