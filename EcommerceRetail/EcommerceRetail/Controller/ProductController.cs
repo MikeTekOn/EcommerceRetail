@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace EcommerceRetail.Controller;
 
-public class ProductController:ControllerBase
+public class ProductController : ControllerBase
 {
     private readonly IProductService _productService;
 
@@ -38,13 +38,13 @@ public class ProductController:ControllerBase
     [Route("/updateProduct/{id}")]
     public void UpdateProduct(long id, [FromBody] ProductDTO dto)
     {
-        _productService.UpdateProduct(id,dto);
+        _productService.UpdateProduct(id, dto);
     }
 
     [HttpPut]
     [Route("/updateProductSellableStatus/{id}")]
-    public void UpdateSellableStatus(long id,[FromBody] ProductDTO dto)
+    public void UpdateSellableStatus(long id, [FromBody] ProductDTO dto)
     {
-        _productService.UpdateSellableStatus(id,dto.Sellable);
+        _productService.UpdateSellableStatus(id, dto.Sellable);
     }
 }
