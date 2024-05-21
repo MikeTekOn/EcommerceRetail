@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace EcommerceRetail.Controller;
 
-public class ProductController
+public class ProductController:ControllerBase
 {
     private readonly IProductService _productService;
 
