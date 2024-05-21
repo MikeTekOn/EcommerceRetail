@@ -19,12 +19,24 @@ builder.Services.AddDbContext<AppContextDb>(options =>
 });
 
 // This area will do a Dependency Injection (DI)
+
+// Config Service DI
 builder.Services.AddScoped<ICustomerService, CustomerServiceImp>();
+builder.Services.AddScoped<IProductService, ProductServiceImp>();
+
+// Config Repository DI
 builder.Services.AddScoped<ICustomerRepository, CustomerRepositoryImp>();
+builder.Services.AddScoped<IProductRepository, ProductRepositoryImp>();
 builder.Services.AddScoped<IRepository<Customer>, GenericRepository<Customer>>();
+builder.Services.AddScoped<IRepository<Product>, GenericRepository<Product>>();
+
 builder.Services.AddScoped<CustomerDTO>();
 builder.Services.AddScoped<CustomerLoginDTO>();
+builder.Services.AddScoped<ProductDTO>();
+
+//Domain Injection
 builder.Services.AddScoped<Customer>();
+
 builder.Services.AddScoped<AppContextDb>();
 
 builder.Services.AddAutoMapper(typeof(Mapping));

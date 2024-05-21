@@ -8,7 +8,7 @@ public class Mapping:Profile
 {
     public Mapping()
     {
-        
+        // Mapping for Customer
         CreateMap<Customer, CustomerDTO>()
             .ForMember(des => des.PhoneCustomer,
                 opt =>
@@ -26,5 +26,8 @@ public class Mapping:Profile
             .ForMember(dest => dest.Password,
                 org =>
                     org.MapFrom(src => src.Password.PasswordUser)).ReverseMap();
+
+        // Product Mapping
+        CreateMap<Product, ProductDTO>().ReverseMap();
     }
 }
