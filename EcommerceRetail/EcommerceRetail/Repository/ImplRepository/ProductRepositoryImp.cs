@@ -11,9 +11,4 @@ public class ProductRepositoryImp:GenericRepository<Product>, IProductRepository
     {
         _context = appContext;
     }
-
-    public void ChangeSellableProduct(long id, bool status)
-    {
-        throw new NotImplementedException();
-    }
 }
